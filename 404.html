@@ -1,13 +1,82 @@
----
-layout: default
-title: 404 - Page not found
-permalink: /404.html
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Under construction - Melina Palampouiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Colours taken from the site's original _config.yml */
+    :root {
+      --page-col: #fff7cc;
+      --text-col: #404040;
+      --link-col: #800000;
+      --navbar-col: #ffae66;
+    }
 
-<div class="text-center">
-  <h1>Whoops, this page doesn't exist.</h1>
-  <h1>Move along. (404 error)</h1>
-  <br/>
+    * { box-sizing: border-box; }
 
-  <img src="{{ 'assets/img/404-southpark.jpg' | relative_url }}" alt="Not found" />
-</div>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--page-col);
+      color: var(--text-col);
+      font-family: 'Lora', 'Times New Roman', serif;
+    }
+
+    .top-bar {
+      background: var(--navbar-col);
+      padding: 0.9rem 1.25rem;
+      text-align: center;
+      font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      color: var(--link-col);
+      font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0 0 1.75rem;
+      font-size: 1.15rem;
+    }
+
+    .meme {
+      display: block;
+      width: min(600px, 100%);
+      height: auto;
+      border: 3px solid var(--link-col);
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">Melina Palampouiki</div>
+
+  <main>
+    <h1>🚧 Under construction</h1>
+    <p class="lead">The website is being rebuilt. Please check back soon!</p>
+    <img class="meme" src="/assets/img/under-construction-meme.jpg" width="666" height="500"
+         alt="A yellow hard-hat character pushing a wheelbarrow, with the caption: Sorry bro, this meme is still being edited, keep scrolling.">
+  </main>
+</body>
+</html>

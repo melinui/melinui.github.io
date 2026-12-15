@@ -1,0 +1,21 @@
+{
+  "name": "melinui.github.io",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal website of Melina Palampouiki",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "images": "scripts/optimize-images.sh"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}

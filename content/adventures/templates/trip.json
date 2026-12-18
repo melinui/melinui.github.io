@@ -1,0 +1,41 @@
+{
+  "$schema": "../trip.schema.json",
+  "title": "City, Region, Country",
+  "date": "2025-06",
+  "intro": "One or two sentences about the trip. Use *italics* for a project's name, **bold** for emphasis, and [a link](https://example.com) if needed.",
+  "card": {
+    "title": "City, Country",
+    "summary": "One sentence for the card on the home page.",
+    "photo": { "file": "my-trip/cover", "alt": "What the cover photo shows" }
+  },
+  "content": [
+    { "type": "stop", "title": "First city" },
+    {
+      "type": "photos",
+      "photos": [{ "file": "my-trip/photo1", "alt": "What this photo shows" }],
+      "caption": "A caption under the photo (optional)."
+    },
+    {
+      "type": "photos",
+      "photos": [
+        { "file": "my-trip/photo2", "alt": "What this photo shows" },
+        { "file": "my-trip/photo3", "alt": "What this photo shows" }
+      ],
+      "caption": "One caption for the whole row (optional)."
+    },
+    {
+      "type": "pair",
+      "photos": [
+        { "file": "my-trip/portrait1", "alt": "What this photo shows", "caption": "Its own caption (optional)." },
+        { "file": "my-trip/portrait2", "alt": "What this photo shows", "caption": "Its own caption (optional)." }
+      ]
+    },
+    { "type": "stop", "title": "Second city" },
+    {
+      "type": "video",
+      "youtube": "VIDEO_ID",
+      "title": "What the video is, for screen readers",
+      "caption": "A caption under the video (optional)."
+    }
+  ]
+}

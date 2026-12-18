@@ -1,6 +1,8 @@
 {
   // Type-checking only: Vite does the actual compiling (noEmit).
-  // Only src/ is checked; vite.config.ts is loaded by Vite itself.
+  // Checks src/ (browser code) and render/ (build-time page rendering, which
+  // declares the few Node APIs it uses in render/node.d.ts). vite.config.ts
+  // is loaded by Vite itself.
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
@@ -11,8 +13,11 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noEmit": true,
+    // render/ imports with ".ts" extensions, as Vite's native config loader
+    // (Node's own TypeScript support) requires.
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "isolatedModules": true
   },
-  "include": ["src"]
+  "include": ["src", "render"]
 }

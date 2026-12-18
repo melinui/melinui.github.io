@@ -1,0 +1,134 @@
+{
+  "$schema": "../trip.schema.json",
+  "title": "Grañén, Huesca and Barcelona, Spain",
+  "date": "2024-07",
+  "intro": "Youth exchange *Disconnect and Self-Connect* in rural Grañén, just two hours by train from Barcelona.",
+  "card": {
+    "summary": "*Disconnect and Self-Connect*: a youth exchange in rural Grañén, two hours by train from Barcelona.",
+    "photo": {
+      "file": "spain/spain_group_circle",
+      "alt": "Aerial view of a group standing in a circle on a field in Grañén"
+    }
+  },
+  "content": [
+    {
+      "type": "stop",
+      "title": "Grañén"
+    },
+    {
+      "type": "pair",
+      "photos": [
+        {
+          "file": "spain/granen_artmosphera1",
+          "alt": "Building painted like a circus tent with an ARTmosfera sign",
+          "caption": "Stayed at ARTmosfera, a housing space for artists (mostly circus performers)."
+        },
+        {
+          "file": "spain/granen_artmosphera2",
+          "alt": "Unusual doorway and mixed furniture under a concrete canopy",
+          "caption": "“This place has some interesting design choices. That's a door btw”"
+        }
+      ]
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "spain/spain_group_circle",
+          "alt": "Aerial view of a group standing in a circle on a field"
+        }
+      ],
+      "caption": "Aerial photo of one of our activities from our room's balcony, so cool!"
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "spain/granen_art1",
+          "alt": "Purple gelli print of dancing figures"
+        },
+        {
+          "file": "spain/granen_art2",
+          "alt": "Green gelli print of standing figures"
+        }
+      ],
+      "caption": "Group art from the gelli printing workshop."
+    },
+    {
+      "type": "stop",
+      "title": "Huesca"
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "spain/spain_group",
+          "alt": "Group photo in a sunny street in Huesca"
+        }
+      ],
+      "caption": "Group photo on our day trip to Huesca."
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "spain/huesca_arena",
+          "alt": "Empty bullring with yellow sand and red barriers"
+        }
+      ],
+      "caption": "Plaza de Toros de Huesca."
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "spain/huesca_castle",
+          "alt": "Stone church with a bell tower in Huesca"
+        }
+      ]
+    },
+    {
+      "type": "stop",
+      "title": "Barcelona"
+    },
+    {
+      "type": "pair",
+      "photos": [
+        {
+          "file": "spain/bcn_street_photo",
+          "alt": "Street photographer with a large-format camera in an old street",
+          "caption": "“Wandering around Barcelona's city center, stumbled onto this street photographer. Cute!”"
+        },
+        {
+          "file": "spain/bcn_street_art_gallery",
+          "alt": "Entrance of a small modern art gallery with text-covered walls",
+          "caption": "“A lot of hidden gems around the city, like this modern art gallery.”"
+        }
+      ]
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "spain/bcn_sagrada_familia",
+          "alt": "Sagrada Família towers against a blue sky"
+        }
+      ],
+      "caption": "Sagrada Família, impressive but very touristy :')"
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "spain/bcn_picasso_musium1",
+          "alt": "Picasso's Las Meninas on a museum wall"
+        },
+        {
+          "file": "spain/bcn_picasso_musium2",
+          "alt": "Picasso's portrait of Jaume Sabartés in a gold frame"
+        }
+      ],
+      "caption": "Las Meninas and Portrait of Jaume Sabartés, Picasso Museum. “Had to visit this place, the modern art collection was very nice as well, worth checking out for sure!”"
+    }
+  ]
+}

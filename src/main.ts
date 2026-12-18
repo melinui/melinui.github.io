@@ -1,8 +1,7 @@
-// Entry point for the home page (index.html). Vite bundles the CSS import.
-import "./styles/main.css";
-import { setupNav, setupRobot } from "./site";
+// Entry point for the home page (index.html). Its CSS is linked in the
+// HTML <head> (not imported here), so it loads before the first paint.
+import { setupRobot } from "./site";
 
-setupNav();
 setupRobot();
 
 // Types the name in the hero once. The full text is already in the HTML,

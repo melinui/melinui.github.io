@@ -1,0 +1,17 @@
+{
+  "name": "Melina Palampouiki",
+  "email": "melina.plmk@gmail.com",
+  "github": "https://github.com/melinui",
+  "nav": [
+    { "label": "About", "href": "/#about" },
+    { "label": "Projects", "href": "/#projects" },
+    { "label": "Adventures", "href": "/adventures/" }
+  ],
+  "footer": {
+    "builtByLabel": "Designed & built by",
+    "contactLabel": "Contact",
+    "sheetLabel": "Sheet",
+    "revisionLabel": "Rev.",
+    "revision": "02"
+  }
+}

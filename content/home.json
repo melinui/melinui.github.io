@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "title": "Melina Palampouiki",
+    "description": "Melina Palampouiki, computer science student at NKUA. Projects, travels and ways to get in touch."
+  },
+  "sheet": "Home",
+  "hero": {
+    "greeting": "hi,",
+    "name": "melina",
+    "greetingEnd": "here.",
+    "tagline": "(Dedicated CS undergrad student @DIT)++",
+    "intro": "I study computer science at the Department of Informatics and Telecommunications of NKUA and volunteer as tech manager for a youth organization. Away from the keyboard, I love traveling, games and art.",
+    "robotLabel": "A small robot waving, drawn in text characters. Move your pointer over it to scatter the characters.",
+    "robotCaption": "fig. 01 · robot, waving"
+  },
+  "about": {
+    "title": "about me",
+    "paragraphs": [
+      "My name is Melina Palampouiki. I'm a computer science undergrad at the **Department of Informatics and Telecommunications** of the National and Kapodistrian University of Athens (NKUA).",
+      "I'm most interested in systems programming and in how database systems are designed and implemented. Right now I'm learning data mining, secure systems and cybersecurity.",
+      "I also volunteer as tech manager for **Free Active Creative Team AMKE**, a youth organization, and I take part in Erasmus+ youth projects. A few of them are in [my adventures](#adventures)."
+    ],
+    "skills": [
+      { "title": "Languages", "items": ["C/C++", "Java", "Python", "SQL", "Bash", "HTML"] },
+      { "title": "Tools", "items": ["Git", "VS Code", "MySQL Workbench", "MATLAB"] }
+    ]
+  },
+  "projects": {
+    "title": "projects",
+    "allLink": { "label": "All repositories on GitHub", "href": "https://github.com/melinui?tab=repositories" },
+    "groups": [
+      {
+        "title": "Completed",
+        "done": true,
+        "items": [
+          {
+            "name": "Wordsh",
+            "description": "A command-line Wordle game, written in Bash scripts.",
+            "tech": "Bash",
+            "links": [{ "label": "Code", "href": "https://github.com/melinui/wordsh", "icon": "github" }]
+          },
+          {
+            "name": "Pacman Projects 1 & 2",
+            "description": "Berkeley's Pacman projects from the CS 188 artificial intelligence course.",
+            "tech": "Python",
+            "links": [
+              { "label": "Project 1 brief", "href": "https://inst.eecs.berkeley.edu/~cs188/fa25/projects/proj1/" },
+              { "label": "Project 2 brief", "href": "https://inst.eecs.berkeley.edu/~cs188/fa25/projects/proj2/" }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "In progress",
+        "done": false,
+        "items": [
+          {
+            "name": "Group Round-Robin (GRR) Scheduler",
+            "description": "A custom scheduling policy of type Group Round-Robin, integrated into the Linux kernel. Built on Ubuntu with kernel 6.14.",
+            "note": "Currently running on unicore…",
+            "tech": "C, Linux kernel",
+            "links": [{ "label": "Kernel 6.14 source", "href": "https://elixir.bootlin.com/linux/v6.14/source" }]
+          },
+          {
+            "name": "Multimodal Music Analysis",
+            "description": "Multimodal analysis of a music dataset using classification methods, with plots of the results."
+          },
+          {
+            "name": "Password Manager",
+            "description": "A password manager that runs locally and covers everyday needs: fast, secure and simple."
+          }
+        ]
+      }
+    ]
+  },
+  "adventures": {
+    "title": "adventures",
+    "intro": "Snippets of my travels and Erasmus+ youth projects, newest first.",
+    "cards": 3,
+    "moreLink": "See all the photos"
+  }
+}

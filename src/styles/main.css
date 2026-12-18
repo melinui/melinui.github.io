@@ -1,26 +1,53 @@
 /* Shared styles for every page, plus the home page sections.
    Page-specific extras live in adventures.css.
 
+   Theme: a blueprint / notebook sheet. Dark purple paper with a faint grid
+   and grain, thin technical lines (rulers, corner marks, dimension lines)
+   and small monospace annotations. Text keeps the light purple, neon and
+   white colours, with no glow: lines on a blueprint are flat ink.
+
    ------------------------------------------------------------------
    Tokens: change the palette, fonts and sizes here. Colours are also
    read by the robot (src/site.ts reads --neon and --neon-light).
    ------------------------------------------------------------------ */
 :root {
   --void: #120b1f; /* page background: deep aubergine, not neutral black */
-  --dusk: #1c1230; /* raised surfaces: menu panel, dialog */
-  --seam: #33244f; /* rules and borders */
+  --dusk: #1c1230; /* raised surfaces: dialog buttons, video placeholder */
+  --seam: #33244f; /* solid rules and borders */
   --haze: #a99cc7; /* body text */
   --moon: #ece6fb; /* headings, emphasis */
   --neon: #c45cff; /* the one accent */
   --neon-light: #dd9cff; /* robot outlines */
   --neon-soft: rgba(196, 92, 255, 0.14);
-  --neon-glow: rgba(196, 92, 255, 0.55);
+
+  /* Blueprint ink. Decorative only (never used for text), so they can be faint. */
+  --line: rgba(169, 156, 199, 0.16); /* minor ticks, dashed rules */
+  --line-strong: rgba(169, 156, 199, 0.34); /* rulers, frames, corner marks */
+
+  /* The paper: grain + a grid of 24px squares with a heavier line every
+     120px, on the background colour. One value, reused by the page and by
+     the adventures panel (which is its own sheet laid on top).
+     The grain is SVG fractal noise, white at ~4% opacity. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grid-minor: rgba(169, 156, 199, 0.035);
+  --grid-major: rgba(169, 156, 199, 0.06);
+  --paper:
+    var(--grain) 0 0 / 180px 180px,
+    linear-gradient(var(--grid-major) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(var(--grid-minor) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--void);
 
   --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
   --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --header-h: 64px;
   --page-w: 1000px;
+  /* Space kept free on the right for the fixed nav on wide screens. */
+  --nav-w: 240px;
+  /* Space above the first thing on a page. */
+  --top-space: 112px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out for UI motion */
 
   color-scheme: dark;
@@ -36,8 +63,12 @@
 }
 
 html {
-  /* Anchor jumps (/#about) stop below the fixed header instead of under it. */
-  scroll-padding-top: calc(var(--header-h) + 24px);
+  /* The paper scrolls with the page, like a real sheet. */
+  background: var(--paper);
+  scroll-padding-top: 32px;
+  /* Keeps the scrollbar's space reserved, so locking scroll (adventures
+     panel) does not make the page jump sideways. */
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -45,20 +76,48 @@ html {
   html {
     scroll-behavior: smooth;
   }
+
+  /* Page to page: a short cross-fade instead of a hard cut, in browsers
+     that support cross-document view transitions (others just switch,
+     still without a flash, since every page paints dark from the start). */
+  @view-transition {
+    navigation: auto;
+  }
 }
 
-/* Column layout so the footer sits at the bottom even on short pages. */
+/* The nav is in the same place on every page, so it is kept out of the
+   fade and simply stays put while the rest of the page changes. */
+.site-header {
+  view-transition-name: site-nav;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: ease;
+}
+
+/* Column layout so the footer sits at the bottom even on short pages.
+   On wide screens the right side is kept free for the fixed nav. */
 body {
+  /* Each page's <head> hides the body until this stylesheet applies
+     (no flash of unstyled content); this shows it. */
+  visibility: visible;
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--void);
   color: var(--haze);
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 1100px) {
+  body {
+    padding-right: var(--nav-w);
+  }
 }
 
 main {
@@ -97,7 +156,7 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--neon);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 ::selection {
@@ -116,7 +175,6 @@ a:hover {
   color: var(--void);
   font-family: var(--font-display);
   font-weight: 600;
-  border-radius: 6px;
 }
 
 .skip-link:focus {
@@ -130,7 +188,7 @@ a:hover {
   flex: none;
 }
 
-/* Outline icons (the envelope) are drawn with strokes, not fills. */
+/* Outline icons (the envelope, arrows) are drawn with strokes, not fills. */
 .icon--stroke {
   fill: none;
   stroke: currentColor;
@@ -139,34 +197,81 @@ a:hover {
   stroke-linejoin: round;
 }
 
+/* Small monospace annotation, like the notes written on a drawing.
+   Used for minor headings (Languages, Tools, Completed...) and labels. */
+.note-label,
+.skills h3,
+.project-group > h3 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--haze);
+}
+
 /* ------------------------------------------------------------------
-   Header and navigation
+   Navigation: a stack in the top right corner, no bar and no frame.
+     [email] [github]
+     Melina Palampouiki   (home)
+     About
+     Projects
+     Adventures
+   Wide screens (>= 1100px): fixed, in the space body keeps free on the
+   right (--nav-w), so it never covers content. Narrower: it sits at the
+   top of the page, right-aligned, and scrolls away with it.
    ------------------------------------------------------------------ */
 .site-header {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 50;
-  height: var(--header-h);
-  background: rgba(18, 11, 31, 0.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--seam);
+  display: flex;
+  justify-content: flex-end;
+  padding: 24px 24px 0;
+}
+
+@media (min-width: 1100px) {
+  .site-header {
+    position: fixed;
+    top: 32px;
+    right: 40px;
+    z-index: 30;
+    padding: 0;
+  }
 }
 
 .nav {
-  max-width: 1120px;
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 24px;
   display: flex;
-  align-items: center;
-  gap: 32px;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav .nav-social {
+  display: flex;
+  gap: 4px;
+  /* Pull the icons' padding back so they line up with the text below. */
+  margin-right: -8px;
+}
+
+/* 36px hit area around each 20px icon. */
+.nav-social a {
+  display: flex;
+  padding: 8px;
+  color: var(--moon);
+}
+
+.nav-social a:hover {
+  color: var(--neon);
 }
 
 .brand {
+  margin: 6px 0 10px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--moon);
   white-space: nowrap;
 }
@@ -175,27 +280,12 @@ a:hover {
   color: var(--neon);
 }
 
-.nav-menu {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-links,
-.nav-social {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .nav-links a {
+  display: inline-block;
+  padding: 3px 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   color: var(--moon);
 }
 
@@ -204,116 +294,44 @@ a:hover {
   color: var(--neon);
 }
 
-.nav-social a {
-  display: flex;
-  color: var(--moon);
-}
-
-.nav-social a:hover {
-  color: var(--neon);
-}
-
-.nav-toggle {
-  display: none;
-  margin-left: auto;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--moon);
-  cursor: pointer;
-}
-
-/* The three burger bars; they turn into an X when the menu is open. */
-.nav-toggle span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  margin: 5px auto;
-  background: currentColor;
-  border-radius: 2px;
-  transition: transform 200ms var(--ease-out), opacity 150ms ease;
-}
-
-.menu-open .nav-toggle span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.menu-open .nav-toggle span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-open .nav-toggle span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Mobile: the links become a panel under the header. It is hidden with
-   visibility (not display) so it can fade; the visibility change is delayed
-   on close so the fade-out plays before it disappears. */
-@media (max-width: 800px) {
-  .nav-toggle {
-    display: block;
-  }
-
-  .nav-menu {
-    position: fixed;
-    inset: var(--header-h) 0 auto;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-    padding: 16px 24px 28px;
-    background: var(--dusk);
-    border-bottom: 1px solid var(--seam);
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(-8px);
-    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out),
-      visibility 0s linear 180ms;
-  }
-
-  .menu-open .nav-menu {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
-  }
-
-  .nav-links {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-
-  .nav-links a {
-    display: block;
-    padding: 12px 0;
-    font-size: 1.15rem;
-  }
-
-  .nav-social {
-    padding-top: 12px;
-    border-top: 1px solid var(--seam);
-  }
-
-  .nav-social a {
-    padding: 10px 0;
-  }
-}
-
 /* ------------------------------------------------------------------
-   Sections
+   Sections. Each one opens with a ruler: a line with tick marks and its
+   number (§ 01, § 02...), counted by CSS. The hero is not counted.
    ------------------------------------------------------------------ */
+main {
+  counter-reset: section;
+}
+
 .section {
   max-width: var(--page-w);
   margin: 0 auto;
   padding: 72px 24px;
+  counter-increment: section;
+}
+
+/* .ruled gives the same ruler to any other block, labelled by data-label. */
+.section::before,
+.ruled::before {
+  content: "§ " counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--haze);
+  /* Baseline, tall ticks every 96px, short ticks every 12px. */
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 96px) left bottom / 100% 10px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 12px) left bottom / 100% 5px no-repeat;
+}
+
+.ruled::before {
+  content: attr(data-label);
 }
 
 .section-title {
-  display: flex;
-  align-items: center;
-  gap: 20px;
   margin-bottom: 40px;
   font-size: clamp(1.9rem, 4vw, 2.6rem);
   font-weight: 600;
@@ -324,14 +342,6 @@ a:hover {
   margin-right: 0.2em;
 }
 
-/* The thin rule after "/ about me", like the reference site. */
-.section-title::after {
-  content: "";
-  flex: 0 1 300px;
-  height: 1px;
-  background: var(--seam);
-}
-
 .section-head {
   display: flex;
   align-items: baseline;
@@ -340,14 +350,56 @@ a:hover {
   flex-wrap: wrap;
 }
 
-.section-head .section-title {
-  flex: 1;
-}
-
 .section-head > a {
   font-family: var(--font-display);
   font-weight: 500;
   margin-bottom: 40px;
+}
+
+/* ------------------------------------------------------------------
+   Drawing frame: four corner marks around a figure (the robot), drawn
+   with background gradients so no extra elements are needed.
+   ------------------------------------------------------------------ */
+.frame {
+  --mark: var(--line-strong);
+  --len: 16px;
+  position: relative;
+  margin: 0;
+  padding: 18px;
+  background:
+    linear-gradient(var(--mark), var(--mark)) top left / var(--len) 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top left / 1px var(--len) no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top right / var(--len) 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) top right / 1px var(--len) no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom left / var(--len) 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom left / 1px var(--len) no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / var(--len) 1px no-repeat,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 1px var(--len) no-repeat;
+}
+
+/* Dimension line under a figure: |—— label ——| */
+.dimension {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  white-space: nowrap;
+}
+
+.dimension::before,
+.dimension::after {
+  content: "";
+  flex: 1;
+  height: 9px;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat;
+}
+
+.dimension::before {
+  border-left: 1px solid var(--line-strong);
+}
+
+.dimension::after {
+  border-right: 1px solid var(--line-strong);
 }
 
 /* ------------------------------------------------------------------
@@ -360,7 +412,7 @@ a:hover {
   min-height: 100svh;
   max-width: 1120px;
   margin: 0 auto;
-  padding: calc(var(--header-h) + 32px) 24px 48px;
+  padding: 48px 24px;
   display: grid;
   grid-template-columns: auto minmax(0, 560px);
   align-items: center;
@@ -369,14 +421,12 @@ a:hover {
 }
 
 /* The canvas is square; robot.ts sizes its pixels from this CSS width.
-   pan-y lets touch users scroll vertically over it. The glow is a CSS
-   filter (GPU) rather than canvas shadows, which would be slow per glyph. */
+   pan-y lets touch users scroll vertically over it. */
 .robot {
   display: block;
-  width: clamp(220px, 32vw, 400px);
+  width: clamp(220px, 30vw, 380px);
   aspect-ratio: 1;
   touch-action: pan-y;
-  filter: drop-shadow(0 0 6px var(--neon-glow));
 }
 
 /* Set by site.ts if robot.svg could not load. */
@@ -392,7 +442,6 @@ a:hover {
 
 .intro-name {
   color: var(--neon);
-  text-shadow: 0 0 18px var(--neon-glow);
 }
 
 .cursor {
@@ -426,16 +475,16 @@ a:hover {
 
 .intro-desc {
   max-width: 52ch;
-  margin-bottom: 36px;
+  margin-bottom: 0;
 }
 
+/* Outlined button (404 page). Square corners, like everything else here. */
 .button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 26px;
+  padding: 11px 24px;
   border: 1px solid var(--neon);
-  border-radius: 6px;
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--neon);
@@ -452,13 +501,22 @@ a:hover {
   transform: scale(0.97);
 }
 
+/* Below 1100px the nav is in the page flow above the hero, so the hero
+   no longer needs to fill a whole screen on its own. */
+@media (max-width: 1099px) {
+  .intro {
+    min-height: 0;
+    padding-top: 32px;
+    padding-bottom: 72px;
+  }
+}
+
 @media (max-width: 800px) {
   .intro {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
-    align-content: center;
-    gap: 24px;
+    gap: 32px;
   }
 
   .intro-desc {
@@ -485,9 +543,9 @@ a:hover {
 }
 
 .skills h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .skills ul {
@@ -501,19 +559,20 @@ a:hover {
 
 .skills li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 20px;
 }
 
-/* Small neon diamond bullet. */
+/* Small neon "+" bullet, like a registration cross. */
 .skills li::before {
   content: "";
   position: absolute;
-  left: 2px;
-  top: 0.68em;
-  width: 6px;
-  height: 6px;
-  background: var(--neon);
-  transform: rotate(45deg);
+  left: 1px;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(var(--neon), var(--neon)) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--neon), var(--neon)) center / 1.5px 100% no-repeat;
 }
 
 @media (max-width: 800px) {
@@ -524,17 +583,36 @@ a:hover {
 }
 
 /* ------------------------------------------------------------------
-   Projects
+   Projects: one list per status, with a legend-style heading
+   (filled square = completed, hollow = in progress). Rows are split by
+   dashed lines and numbered 01, 02... across both lists.
    ------------------------------------------------------------------ */
+#projects {
+  counter-reset: project;
+}
+
 .project-group + .project-group {
   margin-top: 48px;
 }
 
 .project-group > h3 {
-  font-size: 1.15rem;
-  font-weight: 500;
-  color: var(--haze);
-  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.project-group > h3::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--neon);
+}
+
+.project-group--done > h3::before {
+  background: var(--neon);
 }
 
 .projects {
@@ -550,12 +628,24 @@ a:hover {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 32px;
   padding: 24px 0;
-  border-top: 1px solid var(--seam);
+  border-top: 1px dashed var(--line-strong);
+  counter-increment: project;
 }
 
 .project h4 {
   font-size: 1.4rem;
   font-weight: 600;
+}
+
+/* Row number in front of the project name. */
+.project h4::before {
+  content: counter(project, decimal-leading-zero);
+  margin-right: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--neon);
+  vertical-align: 0.25em;
 }
 
 .project p {
@@ -564,12 +654,18 @@ a:hover {
   margin: 6px 0 0;
 }
 
+/* Tech stack, written as a code comment. */
 .project .tech {
   grid-column: 1;
-  margin-top: 8px;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
   color: var(--neon);
+}
+
+.project .tech::before {
+  content: "// ";
+  color: var(--haze);
 }
 
 .project .note {
@@ -612,7 +708,8 @@ a:hover {
 }
 
 /* ------------------------------------------------------------------
-   Adventures (home page strip)
+   Adventures (home page strip). Each photo is framed with corner marks
+   and labelled like a figure: "fig. 3.1 · August 2024".
    ------------------------------------------------------------------ */
 .trips-intro {
   max-width: 60ch;
@@ -626,6 +723,11 @@ a:hover {
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: trip;
+}
+
+.trips > li {
+  counter-increment: trip;
 }
 
 .trip {
@@ -633,41 +735,31 @@ a:hover {
   color: var(--haze);
 }
 
+.trip:hover {
+  color: var(--haze);
+}
+
 .trip-photo {
   display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 10px;
-  border: 1px solid var(--seam);
-  transition: border-color 200ms ease;
+  padding: 7px;
+  --len: 12px;
+}
+
+/* Corner marks turn neon on hover. */
+.trip:hover .trip-photo {
+  --mark: var(--neon);
 }
 
 .trip-photo img {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 400ms var(--ease-out);
-}
-
-.trip:hover {
-  color: var(--haze);
-}
-
-.trip:hover .trip-photo {
-  border-color: var(--neon);
-}
-
-/* Zoom only for real mouse hover (touch would fire it on tap) and only
-   when motion is welcome. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .trip:hover .trip-photo img {
-    transform: scale(1.04);
-  }
+  border-radius: 1px;
 }
 
 .trip h3 {
-  margin-top: 16px;
+  margin-top: 12px;
   font-size: 1.25rem;
   font-weight: 600;
 }
@@ -678,9 +770,12 @@ a:hover {
 
 .trip time {
   display: block;
-  margin-top: 2px;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.trip time::before {
+  content: "fig. " counter(section) "." counter(trip) " · ";
+  color: var(--neon);
 }
 
 .trip p {
@@ -701,43 +796,74 @@ a:hover {
 }
 
 /* ------------------------------------------------------------------
-   Footer
+   Footer: a title block, the labelled box in the corner of a technical
+   drawing. Cells get a right and bottom line and the block a top and
+   left one, so the grid lines stay right at any column count.
    ------------------------------------------------------------------ */
 .site-footer {
-  border-top: 1px solid var(--seam);
-  padding: 40px 24px 48px;
-  text-align: center;
+  padding: 48px 24px 40px;
   font-size: 0.95rem;
 }
 
-.footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
+/* Same width as the sections' content (--page-w minus their padding). */
+.title-block {
+  max-width: calc(var(--page-w) - 48px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+}
+
+.title-block > div {
+  padding: 10px 14px 12px;
+  border-right: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.title-block dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.title-block dd {
+  margin: 4px 0 0;
   font-family: var(--font-display);
   font-weight: 500;
+  color: var(--moon);
 }
 
-.footer-links a {
+.title-block dd a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  margin-right: 16px;
 }
 
-.site-footer p {
-  margin: 4px 0;
+.title-block .icon {
+  width: 17px;
+  height: 17px;
+}
+
+@media (max-width: 800px) {
+  .title-block {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .title-block {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ------------------------------------------------------------------
    404
    ------------------------------------------------------------------ */
 .not-found {
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: calc(var(--header-h) + 32px) 24px 48px;
+  padding: 48px 24px 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -746,9 +872,19 @@ a:hover {
   gap: 8px;
 }
 
+@media (min-width: 1100px) {
+  .not-found {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+
 .not-found .robot {
-  width: clamp(200px, 26vw, 300px);
-  margin-bottom: 16px;
+  width: clamp(200px, 24vw, 280px);
+}
+
+.not-found .frame {
+  margin-bottom: 24px;
 }
 
 .not-found h1 {

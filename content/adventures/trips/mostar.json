@@ -1,0 +1,78 @@
+{
+  "$schema": "../trip.schema.json",
+  "title": "Mostar, Bosnia and Herzegovina",
+  "date": "2024-05",
+  "intro": "A trip with friends to the beautiful town of Mostar for the UWC graduation.",
+  "card": {
+    "summary": "A trip with friends to Mostar for the UWC graduation.",
+    "photo": {
+      "file": "bosnia/bosnia_mostar_bridge",
+      "alt": "Stari Most bridge over the Neretva river in Mostar"
+    }
+  },
+  "content": [
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "bosnia/bosnia_mostar_river",
+          "alt": "Green Neretva river between old stone houses"
+        }
+      ],
+      "caption": "Neretva River, one of the coldest rivers in the world."
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "bosnia/bosnia_mostar_bridge",
+          "alt": "Stari Most stone arch bridge over the river"
+        }
+      ],
+      "caption": "Stari Most, a 16th-century Ottoman stone arch bridge (that's old)."
+    },
+    {
+      "type": "pair",
+      "photos": [
+        {
+          "file": "bosnia/bosnia_doner",
+          "alt": "Three hands holding doner kebabs",
+          "caption": "Doner kebab, exploring Muslim cuisine… every day… 3 times a day…"
+        },
+        {
+          "file": "bosnia/bosnia_abandoned_house",
+          "alt": "Abandoned house overgrown with ivy",
+          "caption": "“Saw this abandoned house while exploring the town. It looked really cool and eerie, reminded me of The Last of Us.”"
+        }
+      ]
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "bosnia/mostar_train1",
+          "alt": "Old freight wagons at a platform"
+        },
+        {
+          "file": "bosnia/mostar_train2",
+          "alt": "Mostar station building with its sign"
+        },
+        {
+          "file": "bosnia/mostar_train3",
+          "alt": "Train waiting at a platform below the mountains"
+        }
+      ],
+      "caption": "“The postwar-looking train station was an experience on its own. The mood was set for one of the most beautiful train rides of my life, one of the best in Europe as well. I tried so hard to stay awake because it was soo early and we had barely slept. It was super foggy and I felt like I was going to Hogwarts through the mountains. Didn't take any pictures though, I'm slow in the morning…”"
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "bosnia/bosnia_balkan_cafe",
+          "alt": "Cafe front with a Coca-Cola sign and plastic chairs"
+        }
+      ],
+      "caption": "Isn't this the most Balkan cafe you have ever seen?"
+    }
+  ]
+}

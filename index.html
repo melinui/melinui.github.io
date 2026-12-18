@@ -3,200 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Melina Palampouiki</title>
-    <meta name="description" content="Melina Palampouiki, computer science student at NKUA. Projects, travels and ways to get in touch." />
+    <!-- content:meta -->
     <meta name="theme-color" content="#120b1f" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- No flash between pages: the page is dark from the very first frame,
+         and its content stays hidden until main.css (which sets
+         body { visibility: visible }) has applied, so unstyled content is
+         never drawn. If the CSS ever fails to load, the content still shows
+         after 3s. -->
+    <meta name="color-scheme" content="dark" />
+    <style>html{background:#120b1f;color:#a99cc7}body{visibility:hidden;animation:reveal-fallback 0s 3s forwards}@keyframes reveal-fallback{to{visibility:visible}}</style>
+    <!-- Bump ?v= when the icon changes: browsers cache tab icons hard. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon-mp.svg?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
     />
-    <!-- Page script: Vite bundles it (and the CSS it imports) on build. -->
+    <!-- Site styles. Linked here (not imported from the script) so the browser
+         waits for them before drawing the page: no flash of unstyled content.
+         Vite bundles them on build. -->
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <!-- Page script: Vite bundles it on build. -->
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <!-- Header and footer are repeated in index.html, adventures/index.html and
-         404.html (no templating). Change all three together. -->
-    <a class="skip-link" href="#main">Skip to content</a>
-    <!-- Fixed top bar. Below 800px the links fold into the burger menu (src/site.ts). -->
-    <header class="site-header">
-      <nav class="nav" aria-label="Main">
-        <a class="brand" href="/">Melina Palampouiki</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-        <div class="nav-menu" id="nav-menu">
-          <ul class="nav-links">
-            <li><a href="/#about">About</a></li>
-            <li><a href="/#projects">Projects</a></li>
-            <li><a href="/adventures/">Adventures</a></li>
-          </ul>
-          <ul class="nav-social">
-            <li><a href="mailto:melina.plmk@gmail.com" aria-label="Email me"><svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a></li>
-            <li><a href="https://github.com/melinui" aria-label="My GitHub profile"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg></a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
+    <!-- The page's content comes from content/*.json and is filled in at
+         build time (and on every request in `npm run dev`) by render/:
+         edit the JSON, not this file. See docs/editing-content.md. -->
+    <!-- content:header -->
 
-    <main id="main">
-      <!-- ============ Hero: ASCII robot (src/robot.ts) + greeting ============
-           The name is typed in by src/main.ts; the full text is already here
-           for screen readers, search engines and no-JS visitors. -->
-      <section class="intro" aria-label="Introduction">
-        <canvas class="robot" role="img" aria-label="A small robot waving, drawn in glowing text characters. Move your pointer over it to scatter the characters."></canvas>
-        <noscript><img class="robot" src="/robot.svg" alt="A small robot waving" /></noscript>
-        <div class="intro-text">
-          <h1 class="intro-title" aria-label="hi, melina here.">hi, <span class="intro-name" aria-hidden="true">melina</span> here.<span class="cursor" aria-hidden="true">|</span></h1>
-          <p class="intro-tagline">(Dedicated CS undergrad student @DIT)++</p>
-          <p class="intro-desc">
-            I study computer science at the Department of Informatics and Telecommunications of NKUA and volunteer as tech manager for a youth organization. Away from the keyboard, I love traveling, games and art.
-          </p>
-          <a class="button" href="mailto:melina.plmk@gmail.com"><svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Say hi</a>
-        </div>
-      </section>
+    <!-- content:main -->
 
-      <!-- ============ About me ============ -->
-      <section class="section" id="about" aria-labelledby="about-title">
-        <h2 class="section-title" id="about-title"><span><span class="slash">/</span>about me</span></h2>
-        <div class="about">
-          <div class="about-text">
-            <p>
-              My name is Melina Palampouiki. I'm a computer science undergrad at the
-              <strong>Department of Informatics and Telecommunications</strong> of the National and Kapodistrian University of Athens (NKUA).
-            </p>
-            <p>
-              I'm most interested in systems programming and in how database systems are designed and implemented. Right now I'm learning data mining, secure systems and cybersecurity.
-            </p>
-            <p>
-              I also volunteer as tech manager for <strong>Free Active Creative Team AMKE</strong>, a youth organization, and I take part in Erasmus+ youth projects. A few of them are in <a href="#adventures">my adventures</a>.
-            </p>
-          </div>
-          <!-- To add a skill, add an <li> to the right list. -->
-          <div class="skills">
-            <h3>Languages</h3>
-            <ul>
-              <li>C/C++</li>
-              <li>Java</li>
-              <li>Python</li>
-              <li>SQL</li>
-              <li>Bash</li>
-              <li>HTML</li>
-            </ul>
-            <h3>Tools</h3>
-            <ul>
-              <li>Git</li>
-              <li>VS Code</li>
-              <li>MySQL Workbench</li>
-              <li>MATLAB</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ Projects ============
-           Two groups: Completed and In progress. To add a project, copy one
-           <li class="project"> block. Optional parts: <p class="note">,
-           <p class="tech"> and the <ul class="project-links"> list. -->
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <div class="section-head">
-          <h2 class="section-title" id="projects-title"><span><span class="slash">/</span>projects</span></h2>
-          <a href="https://github.com/melinui?tab=repositories">All repositories on GitHub</a>
-        </div>
-
-        <div class="project-group">
-          <h3>Completed</h3>
-          <ul class="projects">
-            <li class="project">
-              <h4>Wordsh</h4>
-              <p>A command-line Wordle game, written in Bash scripts.</p>
-              <p class="tech">Bash</p>
-              <ul class="project-links">
-                <li><a href="https://github.com/melinui/wordsh"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>Code</a></li>
-              </ul>
-            </li>
-            <li class="project">
-              <h4>Pacman Projects 1 &amp; 2</h4>
-              <p>Berkeley's Pacman projects from the CS 188 artificial intelligence course.</p>
-              <p class="tech">Python</p>
-              <ul class="project-links">
-                <li><a href="https://inst.eecs.berkeley.edu/~cs188/fa25/projects/proj1/">Project 1 brief</a></li>
-                <li><a href="https://inst.eecs.berkeley.edu/~cs188/fa25/projects/proj2/">Project 2 brief</a></li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-
-        <div class="project-group">
-          <h3>In progress</h3>
-          <ul class="projects">
-            <li class="project">
-              <h4>Group Round-Robin (GRR) Scheduler</h4>
-              <p>A custom scheduling policy of type Group Round-Robin, integrated into the Linux kernel. Built on Ubuntu with kernel 6.14.</p>
-              <p class="note">Currently running on unicore…</p>
-              <p class="tech">C, Linux kernel</p>
-              <ul class="project-links">
-                <li><a href="https://elixir.bootlin.com/linux/v6.14/source">Kernel 6.14 source</a></li>
-              </ul>
-            </li>
-            <li class="project">
-              <h4>Multimodal Music Analysis</h4>
-              <p>Multimodal analysis of a music dataset using classification methods, with plots of the results.</p>
-            </li>
-            <li class="project">
-              <h4>Password Manager</h4>
-              <p>A password manager that runs locally and covers everyday needs: fast, secure and simple.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ============ Adventures preview ============
-           One card per trip, newest first, each linking to its section on
-           /adventures/. Photos use the 800px file; width/height are its real size. -->
-      <section class="section" id="adventures" aria-labelledby="adventures-title">
-        <h2 class="section-title" id="adventures-title"><span><span class="slash">/</span>adventures</span></h2>
-        <p class="trips-intro">Snippets of my travels and Erasmus+ youth projects, newest first.</p>
-        <ol class="trips">
-          <li>
-            <a class="trip" href="/adventures/#kallithea">
-              <span class="trip-photo"><img src="/img/adventures/fem_ody/hiking01-800.jpg" srcset="/img/adventures/fem_ody/hiking01-800.jpg 800w, /img/adventures/fem_ody/hiking01-1600.jpg 1600w" sizes="(max-width: 800px) 92vw, 320px" width="800" height="600" alt="Hiker looking out over forested mountains near Kallithea" loading="lazy" decoding="async" /></span>
-              <h3>Kallithea, Greece</h3>
-              <time datetime="2024-08">August 2024</time>
-              <p><em>Feminine Odysseys</em>: we created and performed a play about the perceived role of women in society.</p>
-            </a>
-          </li>
-          <li>
-            <a class="trip" href="/adventures/#spain">
-              <span class="trip-photo"><img src="/img/adventures/spain/spain_group_circle-800.jpg" srcset="/img/adventures/spain/spain_group_circle-800.jpg 800w, /img/adventures/spain/spain_group_circle-1600.jpg 1600w" sizes="(max-width: 800px) 92vw, 320px" width="800" height="450" alt="Aerial view of a group standing in a circle on a field in Grañén" loading="lazy" decoding="async" /></span>
-              <h3>Grañén, Huesca and Barcelona, Spain</h3>
-              <time datetime="2024-07">July 2024</time>
-              <p><em>Disconnect and Self-Connect</em>: a youth exchange in rural Grañén, two hours by train from Barcelona.</p>
-            </a>
-          </li>
-          <li>
-            <a class="trip" href="/adventures/#mostar">
-              <span class="trip-photo"><img src="/img/adventures/bosnia/bosnia_mostar_bridge-800.jpg" srcset="/img/adventures/bosnia/bosnia_mostar_bridge-800.jpg 800w, /img/adventures/bosnia/bosnia_mostar_bridge-1600.jpg 1600w" sizes="(max-width: 800px) 92vw, 320px" width="800" height="600" alt="Stari Most bridge over the Neretva river in Mostar" loading="lazy" decoding="async" /></span>
-              <h3>Mostar, Bosnia and Herzegovina</h3>
-              <time datetime="2024-05">May 2024</time>
-              <p>A trip with friends to Mostar for the UWC graduation.</p>
-            </a>
-          </li>
-        </ol>
-        <p class="trips-more"><a href="/adventures/">See all the photos</a></p>
-      </section>
-    </main>
-
-    <!-- Footer, with the credit for the layout inspiration. -->
-    <footer class="site-footer">
-      <ul class="footer-links">
-        <li><a href="mailto:melina.plmk@gmail.com"><svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Email</a></li>
-        <li><a href="https://github.com/melinui"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>GitHub</a></li>
-      </ul>
-      <p>Designed and built by Melina Palampouiki.</p>
-      <p>Layout inspired by <a href="https://www.gazijarin.com/">Gazi Jarin's portfolio</a>.</p>
-    </footer>
+    <!-- content:footer -->
   </body>
 </html>

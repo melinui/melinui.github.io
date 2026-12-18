@@ -1,0 +1,90 @@
+{
+  "$schema": "../trip.schema.json",
+  "title": "Kallithea, Aitoloakarnania, Greece",
+  "date": "2024-08",
+  "intro": "Youth participation project *Feminine Odysseys* in Kallithea. We created and performed a play about the perceived role of women in society, and presented a video of interviews with women from the local area sharing their own stories and experiences.",
+  "card": {
+    "title": "Kallithea, Greece",
+    "summary": "*Feminine Odysseys*: we created and performed a play about the perceived role of women in society.",
+    "photo": {
+      "file": "fem_ody/hiking01",
+      "alt": "Hiker looking out over forested mountains near Kallithea"
+    }
+  },
+  "content": [
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "fem_ody/camp01",
+          "alt": "Tents under green trees beside a rocky mountain stream"
+        }
+      ],
+      "caption": "“The camp where we stayed in the mountains, so peaceful!”"
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "fem_ody/group_meeting",
+          "alt": "Group sitting on the floor around a large handwritten schedule"
+        }
+      ],
+      "caption": "Group meeting, discussing the schedule and workshops."
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "fem_ody/workshop01",
+          "alt": "People rehearsing a scene under a wooden shelter"
+        }
+      ],
+      "caption": "Improvisation workshop, working on scenes for the final play."
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "fem_ody/hiking01",
+          "alt": "Hiker looking out over forested mountains"
+        }
+      ],
+      "caption": "Hiking, enjoying nature and taking a break from all the preparations before the main event."
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "fem_ody/play01",
+          "alt": "Cast on stage in front of a stone school building at night"
+        },
+        {
+          "file": "fem_ody/play02",
+          "alt": "Cast bowing in front of the school building at night"
+        }
+      ],
+      "caption": "The play at the elementary school of Kallithea village."
+    },
+    {
+      "type": "photos",
+      "photos": [
+        {
+          "file": "fem_ody/group_photo01",
+          "alt": "Large group posing together at night outside a tavern"
+        }
+      ],
+      "caption": "“Success! The post-project dinner at the local tavern. Managed to get a half-group photo hahaha”"
+    },
+    {
+      "type": "stop",
+      "title": "Interview video"
+    },
+    {
+      "type": "video",
+      "youtube": "eQWOe6c6hn0",
+      "title": "Feminine Odysseys interview video",
+      "caption": "Interview video presented at the event."
+    }
+  ]
+}

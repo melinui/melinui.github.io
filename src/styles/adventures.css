@@ -1,12 +1,49 @@
-/* Adventures page: a travel log, one column, photos in rows of equal height. */
+/* Adventures page: a "folded" travel log.
+
+   Closed: only the trip titles are listed (.trip-list).
+   Open (src/adventures.ts): the page blurs behind a backdrop, the chosen
+   title stays sharp above it, two neon lines run from it to a panel (its
+   <article class="trip-log">) which unfolds to its right and scrolls on
+   its own. Below 900px the panel covers the whole screen instead.
+
+   The `js` class on <html> is set by an inline script in the page head.
+   Without it, the articles are simply shown one after another.
+
+   Stacking order while open:
+     site header 30 < backdrop 40 < active title 45 < panel 50 */
+
+/* Layout values for this page (this stylesheet only loads here). On :root
+   so the footer, outside <main>, can line up with the list too. */
+:root {
+  --pad-x: clamp(24px, 6vw, 96px);
+  /* Width of the title column; the panel starts --gap to its right. */
+  --list-w: min(480px, 36vw);
+  --gap: 56px;
+  --panel-left: calc(var(--pad-x) + var(--list-w) + var(--gap));
+}
+
 .adventures {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: calc(var(--header-h) + 64px) 24px 96px;
+  padding: var(--top-space) var(--pad-x) 96px;
+}
+
+/* The footer starts at the same left edge as the list. */
+.site-footer {
+  padding-inline: var(--pad-x);
+}
+
+.site-footer .title-block {
+  margin-left: 0;
+}
+
+/* Below 1100px the nav is above main, so less space is needed on top. */
+@media (max-width: 1099px) {
+  .adventures {
+    padding-top: 40px;
+  }
 }
 
 .adventures-head {
-  margin-bottom: 72px;
+  max-width: var(--list-w);
 }
 
 .adventures-head .section-title {
@@ -14,46 +51,326 @@
   margin-bottom: 20px;
 }
 
-/* Table of contents for the three trips, under the page title. */
-.trip-index {
-  margin: 24px 0 0;
+.adventures-head p {
+  max-width: 46ch;
+}
+
+/* While a trip is open, the page behind it must not scroll. */
+html.trip-open {
+  overflow: hidden;
+}
+
+/* The blur. Applied to the page's parts themselves (not with
+   backdrop-filter, which some browsers skip), leaving the open title sharp.
+   .trip-blur is removed as soon as closing starts, so it clears with the fold. */
+.site-header,
+.adventures-head,
+.trip-list > li,
+.site-footer {
+  transition: filter 300ms ease;
+}
+
+html.trip-blur .site-header,
+html.trip-blur .adventures-head,
+html.trip-blur .trip-list > li:not(.is-active),
+html.trip-blur .site-footer {
+  filter: blur(5px);
+}
+
+/* ---------------------------------------------------------------- title list */
+.trip-list {
+  width: var(--list-w);
+  margin: 48px 0 0;
   padding: 0;
   list-style: none;
-  border-left: 1px solid var(--seam);
+  border-bottom: 1px dashed var(--line-strong);
 }
 
-.trip-index li {
-  padding: 4px 0 4px 18px;
+.trip-list li {
+  position: relative;
+  border-top: 1px dashed var(--line-strong);
 }
 
-.trip-index a {
+/* Number | title, with the date under the title. */
+.trip-link {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 22px 0 20px;
+  color: var(--moon);
+}
+
+.trip-link:hover {
+  color: var(--moon);
+}
+
+.trip-num {
+  color: var(--neon);
+}
+
+.trip-name {
   font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 150ms ease;
+}
+
+.trip-date {
+  grid-column: 2;
+  margin-top: 6px;
+}
+
+.trip-link:hover .trip-name,
+.trip-list .is-active .trip-name {
+  color: var(--neon);
+}
+
+/* The open trip's row is lifted above the blur (but under the panel). */
+.trip-list li.is-active {
+  z-index: 45;
+}
+
+/* Two neon lines along the top and bottom of the open row, drawn from the
+   title across the gap to the panel's edge, so the row reads as the tab
+   the panel was unfolded from. */
+.trip-list li::before,
+.trip-list li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: calc(100% + var(--gap));
+  height: 1px;
+  background: var(--neon);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms ease-in;
+  pointer-events: none;
+}
+
+.trip-list li::before {
+  top: -1px;
+}
+
+.trip-list li::after {
+  bottom: -1px;
+}
+
+.trip-list li.is-open::before,
+.trip-list li.is-open::after {
+  transform: none;
+  transition: transform 320ms var(--ease-out);
+}
+
+/* ---------------------------------------------------------------- backdrop
+   A dark tint over the (blurred) page, which also catches the click that
+   closes the trip. */
+.trip-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(18, 11, 31, 0.45);
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.trip-backdrop.is-shown {
+  display: block;
+}
+
+.trip-backdrop.is-open {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- panel
+   Closed: display none (so its photos are not loaded). The script shows it
+   folded (.is-shown: clipped to zero width at its left edge), then adds
+   .is-open on the next frame so the clip opens to the right. Closing
+   reverses it, then hides it again. */
+html.js .trip-log {
+  display: none;
+}
+
+html.js .trip-log.is-shown {
+  display: block;
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  bottom: 0;
+  left: var(--panel-left);
+  right: 0;
+  max-width: 880px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A sheet of the same paper laid on top; the grid scrolls with it. */
+  background: var(--paper);
+  background-attachment: local;
+  border-left: 1px solid var(--neon);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 300ms cubic-bezier(0.55, 0, 0.75, 0.2);
+}
+
+html.js .trip-log.is-open {
+  clip-path: inset(0 0 0 0);
+  /* Starts a moment after the lines, as if they pulled it open. */
+  transition: clip-path 620ms var(--ease-out) 90ms;
+}
+
+html.js .trip-log:focus {
+  outline: none;
+}
+
+/* The content drifts in from the fold as it opens. */
+html.js .trip-log-inner {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+html.js .trip-log.is-open .trip-log-inner {
+  opacity: 1;
+  transform: none;
+  transition: opacity 360ms ease 260ms, transform 620ms var(--ease-out) 200ms;
+}
+
+/* Top bar of the panel: back arrow on the left, sheet number on the right. */
+.trip-log-bar {
+  display: none;
+}
+
+html.js .trip-log-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 14px clamp(20px, 4vw, 56px);
+  background: var(--void);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.trip-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  /* 44px tall hit area. */
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--moon);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
   font-weight: 500;
+  cursor: pointer;
+  transition: color 150ms ease;
 }
 
-.trip-index time {
-  margin-left: 8px;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
+.trip-back:hover {
+  color: var(--neon);
 }
 
-/* A rule between trips (not before the first one). */
-.trip-log + .trip-log {
+.trip-back .icon {
+  transition: transform 200ms var(--ease-out);
+}
+
+.trip-back:hover .icon {
+  transform: translateX(-3px);
+}
+
+html.js .trip-log-inner {
+  max-width: 800px;
+  padding: 40px clamp(20px, 4vw, 56px) 96px;
+}
+
+/* Without JS: the trips follow the list, one after another. */
+html:not(.js) .trip-log {
+  max-width: 800px;
   margin-top: 96px;
-  padding-top: 72px;
-  border-top: 1px solid var(--seam);
+  padding-top: 56px;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* Narrow screens: the panel covers the screen, so no connecting lines. */
+@media (max-width: 899px) {
+  :root {
+    --list-w: 100%;
+    --panel-left: 0px;
+  }
+
+  .adventures-head,
+  .trip-list {
+    max-width: 640px;
+  }
+
+  html.js .trip-log.is-shown {
+    max-width: none;
+    border-left: 0;
+  }
+
+  .trip-list li::before,
+  .trip-list li::after {
+    display: none;
+  }
+}
+
+/* Less motion: no unfolding or drifting, just quick fades. */
+@media (prefers-reduced-motion: reduce) {
+  html.js .trip-log.is-shown,
+  html.js .trip-log.is-open {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  html.js .trip-log.is-open {
+    opacity: 1;
+  }
+
+  html.js .trip-log-inner,
+  html.js .trip-log.is-open .trip-log-inner {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .trip-list li::before,
+  .trip-list li::after {
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- trip content */
+/* Figures are numbered per trip: "fig. 1 —" before each caption. */
+.trip-log {
+  counter-reset: fig;
+}
+
+.photos,
+.video {
+  counter-increment: fig;
+}
+
+.photos figcaption::before,
+.video figcaption::before {
+  content: "fig. " counter(fig) " — ";
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--neon);
 }
 
 .trip-log-head h2 {
-  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 600;
 }
 
 .trip-log-head time {
   display: block;
-  margin: 6px 0 16px;
-  font-family: var(--font-display);
-  font-weight: 500;
+  margin: 10px 0 16px;
   color: var(--neon);
 }
 
@@ -66,14 +383,20 @@
   color: var(--moon);
 }
 
+/* A stop within a trip ("Huesca"), followed by a dashed line. */
 .trip-stop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin: 56px 0 24px;
   font-size: 1.3rem;
   font-weight: 600;
 }
 
-.trip-stop + .photos {
-  margin-top: 0;
+.trip-stop::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--line-strong);
 }
 
 /* A figure holds 1-3 photos in one row. Each photo's flex-grow is its
@@ -91,9 +414,15 @@
   flex: var(--ar) 1 0;
   min-width: 0;
   display: block;
-  border-radius: 8px;
+  border-radius: 2px;
   overflow: hidden;
   cursor: zoom-in;
+}
+
+/* A photo alone in its row fills it. (A flex-grow under 1, as a lone
+   portrait's 0.75 would be, only takes that share of the free space.) */
+.shot:only-child {
+  flex-grow: 1;
 }
 
 .shot img {
@@ -146,7 +475,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
-  border-radius: 8px;
+  border-radius: 2px;
   background: var(--dusk);
 }
 
@@ -184,7 +513,7 @@
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 6px;
+  border-radius: 2px;
 }
 
 .lightbox-bar {
@@ -202,18 +531,18 @@
 }
 
 .lightbox-count {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   white-space: nowrap;
 }
 
+/* Square outlined buttons, like the rest of the blueprint. */
 .lightbox button {
   width: 44px;
   height: 44px;
   flex: none;
-  border: 1px solid var(--seam);
-  border-radius: 50%;
-  background: var(--dusk);
+  border: 1px solid var(--line-strong);
+  background: var(--void);
   color: var(--moon);
   font-size: 1.5rem;
   line-height: 1;

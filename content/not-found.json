@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Page not found | Melina Palampouiki",
+    "description": "This page doesn't exist."
+  },
+  "sheet": "404, not found",
+  "robotLabel": "A small robot waving, drawn in text characters.",
+  "robotCaption": "fig. 404 · sheet not found",
+  "title": "This page doesn't exist.",
+  "text": "The link may be old: this site was rebuilt, and some pages moved.",
+  "button": { "label": "Go to the home page", "href": "/" }
+}

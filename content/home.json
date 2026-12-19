@@ -21,7 +21,7 @@
       "I also volunteer as tech manager for **Free Active Creative Team AMKE**, a youth organization, and I take part in Erasmus+ youth projects. A few of them are in [my adventures](#adventures)."
     ],
     "skills": [
-      { "title": "Languages", "items": ["C/C++", "Java", "Python", "SQL", "Bash", "HTML"] },
+      { "title": "Languages", "items": ["C/C++", "Java", "Python", "SQL", "Bash", "HTML/CSS"] },
       { "title": "Tools", "items": ["Git", "VS Code", "MySQL Workbench", "MATLAB"] }
     ]
   },

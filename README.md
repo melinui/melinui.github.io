@@ -13,4 +13,4 @@ npm run preview   # serve dist/ locally to check the production build
 Full documentation (structure, components, design decisions, how to add projects and photos,
 deploying to GitHub Pages) is in [`docs/`](docs/README.md).
 
-The layout is inspired by [Gazi Jarin's portfolio](https://www.gazijarin.com/).
+
